@@ -2513,7 +2513,7 @@
                 const st = String(m.status || 'W toku');
                 if (mnpStatusFilter !== 'ALL' && st !== mnpStatusFilter) return false;
                 if (!mnpSearch) return true;
-                const hay = `${m.mnpNumber || ''} ${m.fullname || ''} ${m.mnpOperator || ''} ${m.phone || ''} ${m.email || ''} ${m.pesel || ''} ${m.nip || ''} ${m.docNumber || ''}`.toLowerCase();
+                const hay = `${m.mnpNumber || m.phone || ''} ${m.fullname || ''} ${m.mnpOperator || m.donor || m.donorOperator || ''} ${m.phone || ''} ${m.email || ''} ${m.pesel || ''} ${m.nip || ''} ${m.docNumber || m.documentNumber || ''} ${m.mnpMode || m.mode || ''}`.toLowerCase();
                 return hay.includes(mnpSearch);
             });
             if (mnpEl) {
@@ -2526,18 +2526,18 @@
                             <div class="flex flex-wrap items-start justify-between gap-2">
                                 <div>
                                     <div class="text-[11px] uppercase tracking-wider text-neutral-400">Wniosek MNP · ${escapeHtml(formatOrderDate(m.createdAt || m.createdAtMs))}</div>
-                                    <h3 class="text-base font-bold text-white font-mono mt-0.5">${escapeHtml(m.mnpNumber || '—')}</h3>
+                                    <h3 class="text-base font-bold text-white font-mono mt-0.5">${escapeHtml(m.mnpNumber || m.phone || '—')}</h3>
                                 </div>
                                 <span class="px-3 py-1 rounded-full bg-white/10 text-white font-semibold">${escapeHtml(st)}</span>
                             </div>
                             <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 p-3.5 rounded-2xl bg-[#0e0e0e] border border-white/10">
                                 <div><span class="text-neutral-400">Wnioskodawca:</span> <strong class="text-white">${escapeHtml(m.fullname || '—')}</strong></div>
-                                <div><span class="text-neutral-400">Dawca (operator):</span> <strong class="text-emerald-300">${escapeHtml(m.mnpOperator || '—')}</strong></div>
+                                <div><span class="text-neutral-400">Dawca (operator):</span> <strong class="text-emerald-300">${escapeHtml(m.mnpOperator || m.donor || m.donorOperator || '—')}</strong></div>
                                 <div><span class="text-neutral-400">Telefon kontaktowy:</span> <span class="text-white font-mono">${escapeHtml(m.phone || '—')}</span></div>
                                 <div><span class="text-neutral-400">E-mail:</span> <span class="text-white">${escapeHtml(m.email || '—')}</span></div>
                                 <div><span class="text-neutral-400">PESEL / NIP:</span> <span class="text-white font-mono">${escapeHtml(m.pesel || m.nip || '—')}</span></div>
                                 <div><span class="text-neutral-400">Dokument:</span> <span class="text-white">${escapeHtml(m.docType || m.documentType || '—')} ${escapeHtml(m.docNumber || m.documentNumber || '')}</span></div>
-                                <div class="sm:col-span-2"><span class="text-neutral-400">Tryb przeniesienia:</span> <span class="text-white">${escapeHtml(m.mnpMode || '—')}</span></div>
+                                <div class="sm:col-span-2"><span class="text-neutral-400">Tryb przeniesienia:</span> <span class="text-white">${escapeHtml(m.mnpMode || m.mode || '—')}</span></div>
                                 ${m.offers ? `<div class="sm:col-span-2"><span class="text-neutral-400">Wybrane oferty:</span> <span class="text-neutral-200">${escapeHtml(Array.isArray(m.offers) ? m.offers.join(', ') : String(m.offers))}</span></div>` : ''}
                                 ${m.adminNote ? `<div class="sm:col-span-2"><span class="text-neutral-400">Notatka:</span> <span class="text-amber-200">${escapeHtml(m.adminNote)}</span></div>` : ''}
                             </div>

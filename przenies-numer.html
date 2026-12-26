@@ -142,25 +142,65 @@
             <p class="text-sm text-neutral-400 mb-6">Wpisz podstawowe dane, aby rozpocząć bezpłatne przeniesienie numeru.</p>
             <form id="mnp-page-form" class="space-y-4">
                 <div>
-                    <label class="block text-xs font-medium text-neutral-300 mb-1.5">Numer do przeniesienia</label>
-                    <input type="text" id="mnp-phone" required placeholder="np. 601 202 303" class="w-full px-4 py-3 rounded-xl bg-black border border-white/15 text-white text-sm focus:outline-none focus:border-white">
+                    <label for="mnp-fullname" class="block text-xs font-medium text-neutral-300 mb-1.5">Imię i nazwisko / nazwa firmy (Wnioskodawca)</label>
+                    <input type="text" id="mnp-fullname" name="fullname" required placeholder="np. Jan Kowalski" class="w-full px-4 py-3 rounded-xl bg-black border border-white/15 text-white text-sm focus:outline-none focus:border-white">
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label for="mnp-number" class="block text-xs font-medium text-neutral-300 mb-1.5">Przenoszony numer telefonu</label>
+                        <input type="tel" id="mnp-number" name="mnpNumber" required placeholder="np. 601 202 303" class="w-full px-4 py-3 rounded-xl bg-black border border-white/15 text-white text-sm focus:outline-none focus:border-white">
+                    </div>
+                    <div>
+                        <label for="mnp-operator" class="block text-xs font-medium text-neutral-300 mb-1.5">Obecny operator (Dawca)</label>
+                        <select id="mnp-operator" name="mnpOperator" class="w-full px-4 py-3 rounded-xl bg-black border border-white/15 text-white text-sm focus:outline-none focus:border-white">
+                            <option value="Orange">Orange</option>
+                            <option value="Play">Play</option>
+                            <option value="Plus">Plus</option>
+                            <option value="T-Mobile">T-Mobile</option>
+                            <option value="Inny operator">Inny operator</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label for="mnp-contact-phone" class="block text-xs font-medium text-neutral-300 mb-1.5">Telefon kontaktowy</label>
+                        <input type="tel" id="mnp-contact-phone" name="phone" required placeholder="np. 600 100 200" class="w-full px-4 py-3 rounded-xl bg-black border border-white/15 text-white text-sm focus:outline-none focus:border-white">
+                    </div>
+                    <div>
+                        <label for="mnp-email" class="block text-xs font-medium text-neutral-300 mb-1.5">Adres e-mail</label>
+                        <input type="email" id="mnp-email" name="email" required placeholder="np. jan@example.com" class="w-full px-4 py-3 rounded-xl bg-black border border-white/15 text-white text-sm focus:outline-none focus:border-white">
+                    </div>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label for="mnp-pesel" class="block text-xs font-medium text-neutral-300 mb-1.5">PESEL (osoba prywatna)</label>
+                        <input type="text" id="mnp-pesel" name="pesel" maxlength="11" placeholder="11 cyfr" class="w-full px-4 py-3 rounded-xl bg-black border border-white/15 text-white text-sm focus:outline-none focus:border-white font-mono">
+                    </div>
+                    <div>
+                        <label for="mnp-nip" class="block text-xs font-medium text-neutral-300 mb-1.5">NIP (opcjonalnie dla firm)</label>
+                        <input type="text" id="mnp-nip" name="nip" maxlength="10" placeholder="10 cyfr" class="w-full px-4 py-3 rounded-xl bg-black border border-white/15 text-white text-sm focus:outline-none focus:border-white font-mono">
+                    </div>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label for="mnp-doc-type" class="block text-xs font-medium text-neutral-300 mb-1.5">Typ dokumentu</label>
+                        <select id="mnp-doc-type" name="docType" class="w-full px-4 py-3 rounded-xl bg-black border border-white/15 text-white text-sm focus:outline-none focus:border-white">
+                            <option value="Dowód osobisty">Dowód osobisty</option>
+                            <option value="Paszport">Paszport</option>
+                            <option value="Inny dokument">Inny dokument</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label for="mnp-doc-number" class="block text-xs font-medium text-neutral-300 mb-1.5">Seria i numer dokumentu</label>
+                        <input type="text" id="mnp-doc-number" name="docNumber" required placeholder="np. ABC123456" class="w-full px-4 py-3 rounded-xl bg-black border border-white/15 text-white text-sm focus:outline-none focus:border-white font-mono uppercase">
+                    </div>
                 </div>
                 <div>
-                    <label class="block text-xs font-medium text-neutral-300 mb-1.5">Obecny operator</label>
-                    <select id="mnp-donor" class="w-full px-4 py-3 rounded-xl bg-black border border-white/15 text-white text-sm focus:outline-none focus:border-white">
-                        <option>Orange</option>
-                        <option>Play</option>
-                        <option>Plus</option>
-                        <option>T-Mobile</option>
-                        <option>Inny operator</option>
-                    </select>
-                </div>
-                <div>
-                    <label class="block text-xs font-medium text-neutral-300 mb-1.5">Tryb przeniesienia</label>
-                    <select id="mnp-mode" class="w-full px-4 py-3 rounded-xl bg-black border border-white/15 text-white text-sm focus:outline-none focus:border-white">
-                        <option>Z końcem okresu promocyjnego</option>
-                        <option>Z zachowaniem okresu wypowiedzenia</option>
-                        <option>W ciągu 1 dnia roboczego (na kartę / czas nieokreślony)</option>
+                    <label for="mnp-mode" class="block text-xs font-medium text-neutral-300 mb-1.5">Tryb przeniesienia</label>
+                    <select id="mnp-mode" name="mnpMode" class="w-full px-4 py-3 rounded-xl bg-black border border-white/15 text-white text-sm focus:outline-none focus:border-white">
+                        <option value="Z końcem okresu promocyjnego">Z końcem okresu promocyjnego</option>
+                        <option value="Z zachowaniem okresu wypowiedzenia">Z zachowaniem okresu wypowiedzenia</option>
+                        <option value="W ciągu 1 dnia roboczego (na kartę / czas nieokreślony)">W ciągu 1 dnia roboczego (na kartę / czas nieokreślony)</option>
                     </select>
                 </div>
                 <button type="submit" class="w-full py-3.5 rounded-full bg-white text-black font-semibold text-sm hover:bg-neutral-200 transition-colors">
@@ -186,7 +226,6 @@
                     <ul class="space-y-3 text-sm text-neutral-400">
                         <li><a href="abonament.html" class="hover:text-white transition-colors">Abonament 5G</a></li>
                         <li><a href="na-karte.html" class="hover:text-white transition-colors">Na kartę</a></li>
-                        <li><a href="taryfy.html" class="hover:text-white transition-colors">Konfigurator własnej taryfy</a></li>
                     </ul>
                 </div>
                 <div>
@@ -238,11 +277,68 @@
 
         document.getElementById('mnp-page-form')?.addEventListener('submit', async (e) => {
             e.preventDefault();
-            const phone = document.getElementById('mnp-phone')?.value.trim() || '';
-            const donor = document.getElementById('mnp-donor')?.value || '';
-            const mode = document.getElementById('mnp-mode')?.value || '';
+            const normPhone = (v) => {
+                let d = String(v || '').replace(/\D+/g, '');
+                if (d.startsWith('48') && d.length === 11) d = d.slice(2);
+                return d;
+            };
+            const mnpNumberRaw = document.getElementById('mnp-number')?.value.trim() || '';
+            const mnpDigits = normPhone(mnpNumberRaw);
+            if (!/^[4-8]\d{8}$/.test(mnpDigits)) {
+                alert('Podaj poprawny 9-cyfrowy polski numer telefonu do przeniesienia (np. 601202303).');
+                document.getElementById('mnp-number')?.focus();
+                return;
+            }
+            const contactRaw = document.getElementById('mnp-contact-phone')?.value.trim() || '';
+            const contactDigits = normPhone(contactRaw);
+            const mnpNumber = '+48 ' + mnpDigits;
+            const phone = contactDigits.length === 9 ? ('+48 ' + contactDigits) : contactRaw;
+            const fullname = document.getElementById('mnp-fullname')?.value.trim() || '';
+            const email = document.getElementById('mnp-email')?.value.trim() || '';
+            const mnpOperator = document.getElementById('mnp-operator')?.value.trim() || 'Inny operator';
+            const pesel = (document.getElementById('mnp-pesel')?.value || '').replace(/\D+/g, '');
+            const nip = (document.getElementById('mnp-nip')?.value || '').replace(/\D+/g, '');
+            const docType = document.getElementById('mnp-doc-type')?.value.trim() || 'Dowód osobisty';
+            const docNumber = (document.getElementById('mnp-doc-number')?.value || '').trim().toUpperCase();
+            const mnpMode = document.getElementById('mnp-mode')?.value.trim() || '';
+
+            if (!pesel && !nip) {
+                alert('Podaj numer PESEL (dla osoby prywatnej) lub NIP (dla firmy).');
+                document.getElementById('mnp-pesel')?.focus();
+                return;
+            }
+
+            const payload = {
+                mnpNumber,
+                fullname,
+                mnpOperator,
+                phone,
+                email,
+                pesel,
+                nip,
+                docType,
+                docNumber,
+                mnpMode,
+                status: 'W trakcie weryfikacji MNP',
+                createdAt: serverTimestamp(),
+                createdAtMs: Date.now()
+            };
+
             try {
-                await addDoc(collection(db, 'forest_mnp_requests'), { phone, donor, mode, createdAt: serverTimestamp() });
+                await addDoc(collection(db, 'forest_mnp_requests'), payload);
+            } catch (_) {}
+            try {
+                const list = JSON.parse(localStorage.getItem('forest_mnp_requests_v1') || '[]');
+                list.unshift({ ...payload, id: 'mnp_' + Date.now(), createdAt: new Date().toISOString() });
+                localStorage.setItem('forest_mnp_requests_v1', JSON.stringify(list));
+            } catch (_) {}
+            const fb = document.getElementById('mnp-page-feedback');
+            if (fb) {
+                fb.innerHTML = '<strong>Wniosek MNP został zapisany!</strong> Numer <b>' + mnpNumber + '</b> (' + mnpOperator + ', tryb: ' + mnpMode + ') został przekazany do weryfikacji.';
+                fb.classList.remove('hidden');
+            }
+            e.target.reset();
+        });
             } catch (_) {}
             const fb = document.getElementById('mnp-page-feedback');
             if (fb) {
@@ -335,57 +431,6 @@
 </script>
 
 
-<script id="forest-mnp-fix">
-(function(){
-  function normPlPhone(v){
-    let d = String(v||'').replace(/\D+/g,'');
-    if (d.startsWith('48') && d.length === 11) d = d.slice(2);
-    return d;
-  }
-  document.addEventListener('DOMContentLoaded', () => {
-    const form = document.querySelector('form');
-    if (!form) return;
-    form.addEventListener('submit', (e) => {
-      const phoneInput = form.querySelector('input[type="tel"], input[name*="phone"], input[id*="phone"], input[id*="numer"]');
-      const digits = normPlPhone(phoneInput ? phoneInput.value : '');
-      if (phoneInput && !/^[4-8]\d{8}$/.test(digits)) {
-        e.preventDefault();
-        e.stopImmediatePropagation();
-        alert('Podaj poprawny 9-cyfrowy polski numer telefonu do przeniesienia (np. 600123456).');
-        phoneInput.focus();
-        return;
-      }
-      const modeEl = form.querySelector('input[name="mnp-mode"]:checked, select[id*="tryb"], select[name*="mode"]');
-      const mode = modeEl ? modeEl.value : 'NATYCHMIAST';
-      const donorEl = form.querySelector('select[id*="operator"], input[id*="operator"]');
-      const donor = donorEl ? donorEl.value : 'Inny operator';
-      const payload = {
-        id: 'mnp_' + Date.now(),
-        phone: '+48' + digits,
-        donorOperator: donor,
-        mode,
-        status: 'W trakcie weryfikacji MNP',
-        createdAt: new Date().toISOString()
-      };
-      try {
-        const list = JSON.parse(localStorage.getItem('forest_mnp_requests_v1') || '[]');
-        list.unshift(payload);
-        localStorage.setItem('forest_mnp_requests_v1', JSON.stringify(list));
-      } catch (_) {}
-      const box = document.getElementById('mnp-status-box') || (() => {
-        const d = document.createElement('div');
-        d.id = 'mnp-status-box';
-        d.className = 'mt-4 p-4 rounded-2xl bg-emerald-950/60 border border-emerald-400/40 text-emerald-200 text-xs';
-        form.appendChild(d);
-        return d;
-      })();
-      box.innerHTML = '<strong>Wniosek MNP przyjęty!</strong> Numer <b>+48 ' + digits + '</b> (' + donor + ', tryb: ' + mode + ') został zapisany do realizacji.';
-    }, true);
-  });
-})();
-</script>
-
-
 <script>
 (function () {
   function validatePesel(pesel) {
@@ -445,23 +490,5 @@
 })();
 </script>
 
-
-    <script>
-    (function(){
-      const FB = 'https://firestore.googleapis.com/v1/projects/plan-lekcji-67743/databases/(default)/documents/forest_mnp_requests';
-      document.addEventListener('submit', function(e){
-        const form = e.target;
-        if (!form || !/mnp/i.test(form.id || '')) return;
-        const data = {};
-        new FormData(form).forEach((v, k) => { data[k] = String(v); });
-        data.status = 'W toku';
-        data.createdAtMs = Date.now();
-        const fields = {};
-        for (const [k, v] of Object.entries(data)) fields[k] = { stringValue: v };
-        fetch(FB, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ fields }) }).catch(()=>{});
-      }, true);
-    })();
-    </script>
-    
 </body>
 </html>
